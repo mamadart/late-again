@@ -14,6 +14,8 @@ def read_excuse():
         raise SystemExit("empty entry.txt")
     if line.count("\n"):
         raise SystemExit("entry must be a single line")
+    if len(line) > 140 or line.count(".") != 1:
+        raise SystemExit("entry must be one sentence under 140 characters")
     return line
 
 
